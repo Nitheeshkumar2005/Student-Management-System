@@ -1,0 +1,19 @@
+{/*frontend/
+  ├── src/
+  │     ├── Pages/
+  │     │     ├── Login.jsx
+  │     │     ├── Register.jsx
+  │     │     ├── Dashboard.jsx
+  │     │     └── Student.jsx
+  │     │
+  │     ├── Components/
+  │     │     └── Navbar.jsx
+  │     │
+  │     ├── ProtectedRoutes.jsx
+  │     ├── App.jsx
+  │     ├── App.css
+  │     └── main.jsx
+  │
+  ├── index.html
+  ├── package.json
+  └── vite.config.js /*}

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+// befor using this url we used normal localhost...but after we deployed we use this  
+const BASE_URL = "https://student-management-system-1-dc3o.onrender.com";
 
 export const Dashboard = () => {
   const navigate = useNavigate();
@@ -12,21 +14,22 @@ export const Dashboard = () => {
     const fetchDashboardData = async () => {
       const token = localStorage.getItem("token");
       if (!token) { navigate("/login"); return; }
+
       try {
         const countRes = await axios.get(
-          "http://localhost:5000/dashboard/studentCount",
+          `${BASE_URL}/dashboard/studentCount`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         setTotalStudents(countRes.data.totalStudents);
 
         const topperRes = await axios.get(
-          "http://localhost:5000/dashboard/topper",
+          `${BASE_URL}/dashboard/topper`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         setTopper(topperRes.data.topper[0]);
 
         const avgRes = await axios.get(
-          "http://localhost:5000/dashboard/average",
+          `${BASE_URL}/dashboard/average`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         setAverage(avgRes.data.averageMarks);
@@ -118,4 +121,5 @@ const styles = {
     padding: "12px 28px", borderRadius: "10px", fontSize: "15px",
     fontWeight: "bold", cursor: "pointer"
   },
-};
+}
+;

@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+const BASE_URL = "https://student-management-system-1-dc3o.onrender.com";
+
 export const Student = () => {
   const navigate = useNavigate();
   const [students, setStudents] = useState([]);
@@ -18,9 +20,10 @@ export const Student = () => {
   const fetchStudents = async (page = 1) => {
     const token = localStorage.getItem("token");
     if (!token) { navigate("/login"); return; }
+
     try {
       const res = await axios.get(
-        `http://localhost:5000/students?page=${page}`,
+        `${BASE_URL}/students?page=${page}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setStudents(res.data.student);
@@ -28,10 +31,6 @@ export const Student = () => {
       setTotalPage(res.data.totalPage);
     } catch (err) {
       console.log("Fetch error:", err.response?.data || err.message);
-      if (err.response?.status === 401) {
-        localStorage.removeItem("token");
-        navigate("/login");
-      }
     }
   };
 
@@ -39,61 +38,47 @@ export const Student = () => {
 
   const addStudent = async (e) => {
     e.preventDefault();
-    if (!name || !rollNo || !marks) { alert("Please fill all fields"); return; }
     const token = localStorage.getItem("token");
+
     try {
       await axios.post(
-        "http://localhost:5000/students",
-         { 
-          name, 
-          rollNo: Number(rollNo), 
+        `${BASE_URL}/students`,
+        {
+          name,
+          rollNo: Number(rollNo),
           marks: Number(marks),
-          email: `${rollNo}@student.com`,  
-          password,               
+          email: `${rollNo}@student.com`,
+          password,
         },
         { headers: { Authorization: `Bearer ${token}` } }
       );
+
       alert("Student Added ✅");
-      setName(""); setRollNo(""); setMarks("") ;setPassword("");
       fetchStudents(currentPage);
     } catch (err) {
-      console.log("Add error:", err.response?.data || err.message);
+      console.log(err);
     }
   };
 
   const deleteStudent = async (id) => {
     const token = localStorage.getItem("token");
-    try {
-      await axios.delete(`http://localhost:5000/students/${id}`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      alert("Student Deleted 🗑️");
-      fetchStudents(currentPage);
-    } catch (err) {
-      console.log("Delete error:", err.response?.data || err.message);
-    }
-  };
-
-  const editStudent = (std) => {
-    setName(std.name); setRollNo(std.rollNo);
-    setMarks(std.marks); setEditId(std._id);
+    await axios.delete(`${BASE_URL}/students/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    fetchStudents(currentPage);
   };
 
   const updateStudent = async (e) => {
     e.preventDefault();
     const token = localStorage.getItem("token");
-    try {
-      await axios.put(
-        `http://localhost:5000/students/${editId}`,
-        { name, rollNo: Number(rollNo), marks: Number(marks) },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      alert("Student Updated ✅");
-      setEditId(null); setName(""); setRollNo(""); setMarks("");
-      fetchStudents(currentPage);
-    } catch (err) {
-      console.log("Update error:", err.response?.data || err.message);
-    }
+
+    await axios.put(
+      `${BASE_URL}/students/${editId}`,
+      { name, rollNo: Number(rollNo), marks: Number(marks) },
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+
+    fetchStudents(currentPage);
   };
 
   const filteredStd = students.filter((std) =>

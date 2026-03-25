@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 import React from 'react';
 
+// befor using this url we used normal localhost...but after we deployed we use this
+const BASE_URL = "https://student-management-system-1-dc3o.onrender.com";
+
 export const Register = () => {
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -16,9 +19,10 @@ export const Register = () => {
       alert("Please fill all fields!");
       return;
     }
+
     try {
       const res = await axios.post(
-        "http://localhost:5000/students/register",
+        `${BASE_URL}/students/register`,
         { name, rollNo: Number(rollNo), email, password }
       );
       console.log(res.data);
@@ -29,6 +33,7 @@ export const Register = () => {
       alert(err.response?.data?.message || "Register failed!");
     }
   };
+
 
   return (
     <div style={styles.wrapper}>
